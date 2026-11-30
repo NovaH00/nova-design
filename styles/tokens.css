@@ -49,8 +49,8 @@
   --info-border: #243b5e;
 
   /* Typography — Families */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "Iosevka Web", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: var(--font-mono);
 
   /* Typography — Scale (minimum floor: 14px / 0.875rem) */
   --text-xs: 0.875rem;
