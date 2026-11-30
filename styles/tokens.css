@@ -1,0 +1,82 @@
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: #181818;
+  --bg-surface: #202020;
+  --bg-elevated: #282828;
+  --bg-subtle: #141414;
+  --bg-hover: #2c2c2c;
+  --bg-overlay: rgb(0 0 0 / 0.65);
+
+  /* Foregrounds */
+  --fg-primary: #f4f4f0;
+  --fg-secondary: #a8a8a2;
+  --fg-muted: #767670;
+  --fg-disabled: #4d4d49;
+  --fg-on-accent: #181818;
+
+  /* Borders & Focus */
+  --border-subtle: #262626;
+  --border-default: #333333;
+  --border-strong: #4a4a47;
+  --ring-focus: #ffdd33;
+
+  /* Brand / Accent (#ffdd33) */
+  --accent-default: #ffdd33;
+  --accent-hover: #ffe566;
+  --accent-active: #e6c200;
+  --accent-fg: #ffdd33;
+  --accent-subtle: rgb(255 221 51 / 0.12);
+  --accent-border: rgb(255 221 51 / 0.35);
+
+  /* Semantic Status */
+  --success-fg: #4ade80;
+  --success-bg: #15261c;
+  --success-border: #234731;
+
+  --warning-fg: #fb923c;
+  --warning-bg: #291c13;
+  --warning-border: #4d301b;
+
+  --danger-solid: #dc2626;
+  --danger-fg: #f87171;
+  --danger-bg: #291616;
+  --danger-border: #522323;
+
+  --info-fg: #60a5fa;
+  --info-bg: #162130;
+  --info-border: #243b5e;
+
+  /* Typography — Families */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Iosevka Web", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Typography — Scale (minimum floor: 14px / 0.875rem) */
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.75rem;
+
+  /* Typography — Weights */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Typography — Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+
+  /* Typography — Tracking & Measure */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.06em;
+  --measure-prose: 65ch;
+}
