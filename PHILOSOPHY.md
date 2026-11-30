@@ -33,14 +33,33 @@ Borders, dividers, and numbering exist to organize content—not to decorate it:
 
 ---
 
-## 3. Motion & Interaction
+## 3. Layout — Anchor Structure, Scroll Content
+
+Every layout divides into two layers: **structural surfaces** and **content regions**.
+
+**Structural surfaces** are elements whose purpose is orientation or control:
+* Navigation panels and sidebars
+* Breadcrumbs and page headings that show the current location (e.g., `> Home > Cart`)
+* Tab bars and segment controls
+* Toolbars and action bars (Filter, Sort, Add)
+* Input and compose forms — the entry point to create or search
+* Footers with shortcuts, help, or persistent global controls
+* Status bars (connection state, sync state)
+
+**Content regions** are the data between them: task lists, feeds, search results, item grids.
+
+Structural surfaces must never move out of the viewport. They are the controls. Content regions scroll independently inside their own container using `overflow-y: auto`. If reaching a navigation section requires scrolling the navigation, the layout is wrong. If submitting a form requires scrolling past a list to reach it, the layout is wrong. The user must always know where they are and always have their controls within reach — no scrolling required.
+
+---
+
+## 4. Motion & Interaction
 
 * **Answer the user, don't perform:** Use fast, subtle transitions (`120ms ease`) for hover, focus, and state changes. Avoid scattered scroll-reveal animations on every card.
 * **Keyboard & selection first-class:** Every interactive element must show a clear `:focus-visible` ring (`#ffdd33`), and text selection uses `#ffdd33` with `#181818` text.
 
 ---
 
-## 4. UI Writing & Microcopy
+## 5. UI Writing & Microcopy
 
 Words are design content, not filler:
 * **User's language, not system internals:** Name things by what the user does (*"Notifications"*, not *"Webhook Config"*).
@@ -50,17 +69,18 @@ Words are design content, not filler:
 
 ---
 
-## 5. Anti-Patterns ("Never Do")
+## 6. Anti-Patterns ("Never Do")
 
 * No rounded corners (`border-radius` stays `0`).
 * No soft gray drop shadows (`box-shadow` decoration).
 * No single-word color/italic highlights inside headings.
 * No gratuitous `→` arrows appended to every link or button.
 * No hardcoded hex values in components—always reference [styles/tokens.css](styles/tokens.css).
+* No layout where navigating a panel or reaching a form requires scrolling.
 
 ---
 
-## 6. File Map
+## 7. File Map
 
 * [styles/tokens.css](styles/tokens.css) — Colors, `Iosevka Web` font tokens, type scale, `4px` spacing scale, `0` radius, containers, `z-index`.
 * [styles/base.css](styles/base.css) — Reset, dark-first `body` defaults, `:focus-visible`, `::selection`.
