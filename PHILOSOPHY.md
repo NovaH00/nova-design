@@ -50,6 +50,13 @@ Every layout divides into two layers: **structural surfaces** and **content regi
 
 Structural surfaces must never move out of the viewport. They are the controls. Content regions scroll independently inside their own container using `overflow-y: auto`. If reaching a navigation section requires scrolling the navigation, the layout is wrong. If submitting a form requires scrolling past a list to reach it, the layout is wrong. The user must always know where they are and always have their controls within reach — no scrolling required.
 
+### Zero layout shift on state changes
+Hidden or conditional elements—form validation errors, status messages, loading indicators, tooltips—must never push surrounding UI around when they appear or disappear. Prevent reflow in one of two ways:
+* **Reserve the space upfront:** Give inline slots (such as field-level error or helper text) a fixed `min-height` so the form geometry never jumps when an error renders.
+* **Render out of flow:** Place transient feedback (toasts, popovers, floating alerts) in an overlay layer (`position: fixed` or `absolute` using `--z-*` tokens) rather than injecting it into document flow.
+
+The same applies to `:hover` and `:focus` states: never change `border-width`, `padding`, or `font-weight` in a way that shifts neighboring elements.
+
 ---
 
 ## 4. Motion & Interaction
@@ -77,6 +84,7 @@ Words are design content, not filler:
 * No gratuitous `→` arrows appended to every link or button.
 * No hardcoded hex values in components—always reference [styles/tokens.css](styles/tokens.css).
 * No layout where navigating a panel or reaching a form requires scrolling.
+* No layout shift when conditional UI appears (reserve space for inline errors or float them out of flow).
 
 ---
 
